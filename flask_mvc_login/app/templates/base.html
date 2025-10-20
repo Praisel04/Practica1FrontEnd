@@ -1,0 +1,45 @@
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}App MVC{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+      body { padding-top: 2rem; }
+      .container { max-width: 720px; margin: 0 auto; }
+      .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; }
+      .card { padding: 1rem; border: 1px solid #e5e7eb; border-radius: 12px; }
+      .center { display:flex; align-items:center; justify-content:center; min-height:60vh; }
+    </style>
+  </head>
+  <body>
+    <nav class="container mb-4 d-flex justify-content-between align-items-center">
+      <ul>
+        <li><strong>App MVC</strong></li>
+      </ul>
+      <ul class="d-flex gap-3 list-unstyled mb-0">
+        {% if current_user.is_authenticated %}
+        <li>{{ current_user.email }}</li>
+        <li><a href="{{ url_for('main.menu') }}">Menú</a></li>
+        <li><a href="{{ url_for('auth.logout') }}">Salir</a></li>
+        {% else %}
+        <li><a href="{{ url_for('auth.login') }}">Entrar</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+    <main class="container mb-4">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div role="alert " aria-live="assertive" aria-atomic="true">
+            {% for category, message in messages %}
+              <p><small><strong>{{ category.title() }}:</strong> {{ message }}</small></p>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+<!-- ======= MAIN ======= -->
+<main class="container my-4">
+  <section class="text-center mb-4">
+    <h1 class="fw-bold">Bienvenido a Gaming Store</h1>
+    <p id="eslogan" class="lead text-muted">Largest Gaming Store</p>
+  </section>
+
+  <form method="post" action="{{ url_for('auth.register') }}" id="registroForm" class="p-4 rounded bg-light shadow-sm">
+
+    <!-- Email -->
+    <div class="form-floating mb-3">
+      <input type="email" class="form-control" id="email" placeholder="Correo electrónico" required>
+      <label for="email">Correo electrónico</label>
+    </div>
+
+    <!-- Contraseña -->
+    <div class="mb-3 position-relative">
+      <label for="password" class="form-label fw-semibold">Contraseña</label>
+      <div class="input-group">
+        <div class="form-floating flex-grow-1">
+          <input type="password" class="form-control pe-5" id="password" placeholder="Contraseña" required>
+          <label for="password">Contraseña</label>
+        </div>
+        <button type="button" id="togglePass" class="btn-eye eye-closed" aria-label="Mostrar contraseña"></button>
+      </div>
+      <div id="passwordHelp" class="form-text"></div>
+    </div>
+
+    <!-- Términos -->
+    <div class="form-check mb-3">
+      <input type="checkbox" class="form-check-input" id="terminos" required>
+      <label class="form-check-label" for="terminos">Acepto los términos y condiciones</label>
+    </div>
+
+    <!-- Botones -->
+    <div class="d-grid d-md-flex gap-2">
+      <button type="submit" class="btn btn-primary flex-fill">Registrarse</button>
+      <a href="./login.html" class="btn btn-outline-primary flex-fill">Iniciar Sesión</a>
+    </div>
+  </form>
+</main>
